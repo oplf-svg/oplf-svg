@@ -122,6 +122,14 @@ class Page(unittest.TestCase):
             with self.subTest(ascii(name)):
                 self.assertEqual(said(GOOD.replace(NAME, name), name=name)[:1], ["the name has something in it that is not plain"])
 
+    def test_the_pages_and_repos_on_the_list_are_fine(self):
+        for address in [f"{SITE}/at-a-glance/", f"{SITE}/live/", "https://github.com/oplf-svg/webhook-platform", "https://ashy-bush-02adbbb10.8.azurestaticapps.net/"]:
+            with self.subTest(address):
+                self.assertEqual(said(GOOD.replace("One sentence.", f"[x]({address})")), [])
+        for address in [f"{SITE}/at-a-glance", f"{SITE}/live/x", "https://github.com/oplf-svg/other", "https://github.com/oplf-svg/webhook-platform/x", "https://ashy-bush-02adbbb10.8.azurestaticapps.net/live/"]:
+            with self.subTest(address):
+                self.assertIn(f"a link that is not on the list: {address}", said(GOOD.replace("One sentence.", f"[x]({address})")))
+
     def test_a_page_without_the_site_is_refused(self):
         self.assertEqual(said(f"# {NAME}\n\nText.\n\n- A claim. [The test]({LABS}/pull/5)\n"), ["no link to the site"])
 

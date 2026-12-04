@@ -32,7 +32,12 @@ LINKS = {
     f"{LABS}/pull/5",
     f"{LABS}/blob/main/.github/scripts/blocked_terms.py",
     f"{LABS}/blob/main/site/e2e/recorder.spec.ts",
+    # The repos, each by its address on GitHub.
+    *(f"https://github.com/oplf-svg/{repo}" for repo in ("cloud-labs", "webhook-platform", "event-pipeline-lab", "ai-ops-agent", "k8s-platform-lab")),
+    # The copy of the site on Azure. Its claims are read from SITE.
+    "https://ashy-bush-02adbbb10.8.azurestaticapps.net/",
 }
+PAGES = ("/", "/proof/", "/at-a-glance/", "/live/")  # the pages of the site that the profile may link to
 FILES = {".gitignore", "HOLD", "LICENSE", "NOTICE", "README.md", ".github/workflows/ci.yml", ".github/scripts/check_page.py", ".github/scripts/test_check_page.py", ".github/scripts/test_red.py"}
 # Read once by a person. A change to one of them has to change its line here too, in the same pull request.
 PINNED = {
@@ -73,7 +78,7 @@ def problems(text, site, name):
             yield f"still says {word}"
     addresses = [address for _, address in LINK.findall(text)]
     for address in addresses:
-        if not (address in LINKS or address == REACH or site and address in (f"{site}/", f"{site}/proof/")):
+        if not (address in LINKS or address == REACH or site and address in {f"{site}{page}" for page in PAGES}):
             yield f"a link that is not on the list: {address}"
     if site and not {f"{site}/", f"{site}/proof/"} & set(addresses):
         yield "no link to the site"

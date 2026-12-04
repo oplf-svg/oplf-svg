@@ -6,21 +6,28 @@ A public lab on AWS, Azure and Google Cloud, where nothing counts as proven unti
 
 Directed and approved by Luis Orozco. Code, tests and texts are written by Claude, an AI agent that proposes its changes under an identity of its own.
 
-[See the site](https://d1uid3ba1puocj.cloudfront.net/)
+### [At a glance: what I can do and where it is proven](https://d1uid3ba1puocj.cloudfront.net/at-a-glance/)
+
+[The site](https://d1uid3ba1puocj.cloudfront.net/), also served from [a copy on Azure](https://ashy-bush-02adbbb10.8.azurestaticapps.net/)
+
+[Every claim, its stage and its proof](https://d1uid3ba1puocj.cloudfront.net/proof/)
 
 [Luis Orozco on LinkedIn](https://www.linkedin.com/in/lforozcop/)
 
-## cloud-labs: 6 of its 10 proven claims, as of 1 December 2026
+## Live
 
-- GitHub signs in to three clouds without a stored cloud key. Limit: Seen with one project, and on Google Cloud not yet with the identity that deploys. The other projects are set up, but have not signed in yet. [The workflow](https://github.com/oplf-svg/cloud-labs/blob/main/.github/workflows/sign-in.yml)
-- The read-only identity can look around in the clouds, but it cannot create anything or write state. Limit: One kind of creation is tried on each cloud, not all of them. [The test](https://github.com/oplf-svg/cloud-labs/blob/main/bootstrap/scripts/check_sign_in.py)
-- The read-only identity cannot borrow the one that deploys. Limit: Tried on AWS and on Google Cloud. On Azure it does not know the other identities, so it cannot even try. [The test](https://github.com/oplf-svg/cloud-labs/blob/main/bootstrap/scripts/check_sign_in.py)
-- A yes typed before the question is on the screen approves nothing. [Pull request 5](https://github.com/oplf-svg/cloud-labs/pull/5)
-- Every pull request is searched for private terms, and its log never shows them. Limit: It finds only the terms on a list, and a message typed into the merge box is not covered. [The check](https://github.com/oplf-svg/cloud-labs/blob/main/.github/scripts/blocked_terms.py)
-- The recorder on the site behaves the same in React and in Angular, with a keyboard, with less motion and in three languages. [The tests](https://github.com/oplf-svg/cloud-labs/blob/main/site/e2e/recorder.spec.ts)
+The site is served from a copy on AWS and a copy on Azure. [The live page](https://d1uid3ba1puocj.cloudfront.net/live/) shows the runs of cloud-labs, as a receiver in each cloud heard them.
 
-[All claims, what holds today, and the proof](https://d1uid3ba1puocj.cloudfront.net/proof/)
+## The repos
 
-## Not built yet
+The aim of each, in one line. Which parts are proven, which are rehearsed, and which are still to come is on [the proof page](https://d1uid3ba1puocj.cloudfront.net/proof/).
 
-16 claims: 4 more of cloud-labs, and all of webhook-platform, event-pipeline-lab, ai-ops-agent and k8s-platform-lab.
+[cloud-labs](https://github.com/oplf-svg/cloud-labs): the base for every cloud, the sign-in from GitHub, and the site.
+
+[webhook-platform](https://github.com/oplf-svg/webhook-platform): signed webhooks, each handled exactly once.
+
+[event-pipeline-lab](https://github.com/oplf-svg/event-pipeline-lab): totals that can be traced back to raw events.
+
+[ai-ops-agent](https://github.com/oplf-svg/ai-ops-agent): an agent that only reads, and names the cause of a failure.
+
+[k8s-platform-lab](https://github.com/oplf-svg/k8s-platform-lab): a release that rolls itself back when it goes bad.
